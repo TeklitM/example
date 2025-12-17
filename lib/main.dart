@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:sample_project/pages/card_demo.dart';
 import 'package:sample_project/pages/form_demo.dart';
 import 'package:sample_project/pages/layout_demo.dart';
+import 'package:sample_project/pages/posts_page.dart';
 import 'package:sample_project/pages/stateful_demo_page.dart';
 import 'package:sample_project/pages/stateless_demo_page.dart';
 
@@ -14,7 +16,7 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
+    return GetMaterialApp(
       title: 'Flutter Demo',
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
@@ -48,11 +50,9 @@ class _MyHomePageState extends State<MyHomePage> {
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Theme.of(context).colorScheme.inversePrimary,
-
         title: Text(widget.title),
       ),
       body: Center(
-
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: <Widget>[
@@ -86,20 +86,18 @@ class HomeMenu extends StatelessWidget {
       ("Layouts Demo", const LayoutDemoPage()),
       ("Form Demo", const FormDemoPage()),
       ("Simple Card Demo", const CardDemoPage()),
+      ("Api service Demo", PostListPage()),
     ];
 
     return Scaffold(
-      appBar: AppBar(title: const Text("Flutter Session 2 Demo")),
+      appBar: AppBar(title: const Text("Flutter Demo App")),
       body: ListView.builder(
         itemCount: items.length,
         itemBuilder: (_, i) {
           return ListTile(
             title: Text(items[i].$1),
             trailing: const Icon(Icons.arrow_forward_ios),
-            onTap: () => Navigator.push(
-              context,
-              MaterialPageRoute(builder: (_) => items[i].$2),
-            ),
+            onTap: () => Get.to(items[i].$2),
           );
         },
       ),
